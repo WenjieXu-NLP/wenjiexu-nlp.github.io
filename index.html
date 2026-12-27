@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wenjie Xu | Natural Language Processing</title>
+  <meta name="description" content="Wenjie Xu is a master's student at Shanghai University of Electric Power studying how language models interpret opinions in dialogue.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23152f46'/%3E%3Cpath d='M6 11l7 18 7-18 7 18 7-18' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    @font-face{font-family:DM;src:url(dm-sans.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+    @font-face{font-family:Source;src:url(source-serif-4.woff2) format('woff2');font-weight:200 900;font-display:swap}
+    :root{--ink:#152f46;--body:#41576b;--sea:#006b70;--wash:#eff7f8;--peach:#ffce99;--rule:#d8e4e8}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--body);background:white;font:17px/1.65 DM,Arial,sans-serif}
+    h1,h2,p,figure{margin:0}
+    h1,h2{color:var(--ink);font-family:Source,Georgia,serif;font-weight:530;line-height:1.1;letter-spacing:-.045em}
+    a{color:var(--sea);text-decoration:none;text-underline-offset:.25em}
+    a:hover{text-decoration:underline}
+    button{color:inherit;font:inherit;background:none;border:0;cursor:pointer}
+    :focus-visible{outline:3px solid var(--sea);outline-offset:5px}
+    svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    .wrap{width:min(88%,1120px);margin:auto}
+    header,.links,.logo,.contact,.line,footer{display:flex;align-items:center}
+    header,footer,.line{justify-content:space-between}
+    header{height:90px;border-bottom:1px solid var(--rule)}
+    .logo{color:var(--ink);gap:12px;font-size:19px;letter-spacing:-.04em;font-weight:670}
+    .logo svg{width:45px;height:34px;stroke-width:3.5}
+    .logo:hover{text-decoration:none}
+    .links{gap:clamp(22px,3.2vw,46px);font-size:15px;font-weight:550}
+    .links a{color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+    .links svg{width:15px}
+    .links a:hover{color:var(--sea)}
+    .hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:clamp(55px,6vw,90px) 0}
+    .portrait{width:105%;height:auto;display:block;mask-image:linear-gradient(to right,transparent,#000 8%,#000 94%,transparent)}
+    .kicker{font-size:12px;line-height:1.5;font-weight:730;text-transform:uppercase;letter-spacing:.14em;color:var(--sea);display:flex;align-items:center;gap:11px}
+    .kicker:before{content:"";width:30px;height:2px;background:var(--sea)}
+    h1{font-size:clamp(64px,7vw,96px);margin:16px 0 21px;letter-spacing:-.06em}
+    .intro{font-size:clamp(18px,1.55vw,21px);line-height:1.6;max-width:425px;letter-spacing:-.015em}
+    .intro a{font-weight:570}
+    .contact{gap:10px;font-size:16px;font-weight:550;margin-top:30px;flex-wrap:wrap}
+    .contact a{color:var(--ink);display:inline-flex;align-items:center;gap:10px}
+    .contact svg{color:var(--sea)}
+    .copy{border-radius:6px;display:grid;place-items:center;position:relative;padding:8px}
+    .copy svg{width:17px;height:17px}
+    .copy:hover,.copy:focus-visible{background:var(--wash)}
+    .copy span:not(:empty){position:absolute;bottom:100%;color:#fff;background:var(--ink);padding:4px 9px;border-radius:5px;font-size:13px;white-space:nowrap}
+    [hidden]{display:none!important}
+    section{border-top:1px solid var(--rule);padding:62px 0;display:grid;gap:7%;grid-template-columns:40% 53%;align-items:center}
+    h2{font-size:clamp(35px,3.2vw,46px);margin-bottom:20px}
+    section p{max-width:44ch}
+    section p+p{margin-top:14px}
+    figure{background:var(--wash);border-radius:18px;padding:28px 32px}
+    .line{font-size:12px;font-weight:700;color:var(--sea);letter-spacing:.13em;text-transform:uppercase;margin-bottom:18px}
+    .line svg{width:24px;height:24px}
+    .quote{display:grid;grid-template-columns:28px 1fr;gap:12px;color:var(--ink);align-items:baseline;font-size:18px;line-height:1.6}
+    .quote+.quote{margin-top:12px}
+    .speaker{font-size:13px;background:white;color:var(--sea);font-weight:700;line-height:28px;border-radius:50%;text-align:center}
+    mark{background:linear-gradient(transparent 61%,var(--peach) 61%,var(--peach) 96%,transparent 96%);color:inherit}
+    figcaption{font-size:15px;display:flex;align-items:center;gap:10px;border-top:1px solid var(--rule);margin-top:21px;padding-top:18px}
+    figcaption svg{color:var(--sea)}
+    footer{border-top:1px solid var(--rule);padding:28px 0 36px;gap:12px;font-size:14px}
+    footer a,footer span{display:inline-flex;align-items:center;gap:7px}
+    footer svg{width:16px}
+    @media(max-width:940px){
+      .hero{grid-template-columns:51% 49%}
+      .intro{padding-right:12px}
+      section{gap:4%;grid-template-columns:42% 54%}
+      figure{padding:23px}
+      .quote{font-size:16px}
+    }
+    @media(max-width:740px){
+      .wrap{width:min(88%,520px)}
+      header{height:74px}
+      .logo span{display:none}
+      .links{gap:20px;font-size:14px}
+      .hero,section{display:flex;flex-direction:column;align-items:stretch}
+      .hero{padding:48px 0 26px;gap:32px}
+      h1{font-size:clamp(49px,13.7vw,74px);margin:12px 0 17px}
+      .intro{padding:0}
+      .kicker{font-size:11px}
+      .contact{gap:3px;font-size:clamp(13px,3.9vw,16px);margin-top:21px}
+      .contact a{gap:6px}
+      .portrait{width:106%;margin-left:-3%}
+      section{padding:38px 0;gap:26px}
+      figure{padding:21px 18px}
+      .quote{gap:9px;grid-template-columns:24px 1fr}
+      .speaker{line-height:24px}
+      footer{font-size:13px}
+    }
+    @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+    @media print{.links,.copy,footer a{display:none}section{break-inside:avoid}}
+  </style>
+</head>
+<body id="top">
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#top" aria-label="Wenjie Xu home">
+        <svg viewBox="0 0 54 36" aria-hidden="true"><path d="M2 6l9 24 9-23 9 23L39 6"/><path stroke="var(--sea)" d="M31 6l20 24m-19 0L51 6"/></svg>
+        <span>Wenjie Xu</span>
+      </a>
+      <nav class="links" aria-label="Main">
+        <a href="#about">About</a><a href="#research">Research</a>
+        <a href="mailto:y25208121@mail.shiep.edu.cn">Email <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero" id="about">
+        <div>
+          <p class="kicker">Natural language processing</p>
+          <h1>Wenjie Xu</h1>
+          <p class="intro">I’m a master’s student at <a href="https://www.shiep.edu.cn/">Shanghai University of Electric Power</a>. I study how people express opinions and make comparisons in conversation.</p>
+          <div class="contact">
+            <a href="mailto:y25208121@mail.shiep.edu.cn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>y25208121@mail.shiep.edu.cn</a>
+            <button type="button" class="copy" hidden aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg><span role="status"></span></button>
+          </div>
+        </div>
+        <img class="portrait" src="shanghai.webp" width="1536" height="1024" alt="Watercolor of a ferry crossing the Huangpu River in front of Shanghai’s Lujiazui skyline.">
+      </div>
+      <section id="research" aria-labelledby="research-title">
+        <div>
+          <h2 id="research-title">Research interests</h2>
+          <p>How can a language model tell what someone is comparing when they leave half the comparison unsaid?</p>
+          <p>I’m interested in dialogue understanding and opinion mining, especially when a model needs clues from earlier turns to interpret a reply.</p>
+        </div>
+        <figure>
+          <div class="line">An example in dialogue <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15H3V3h15v12h-7l-5 4zM21 8v11h-2v3l-5-3h-3"/><path d="M7 7h7M7 11h4"/></svg></div>
+          <p class="quote"><span class="speaker">A</span><span>Should we take the metro or the ferry?</span></p>
+          <p class="quote"><span class="speaker">B</span><span>The ferry. <mark>It’s quieter.</mark></span></p>
+          <figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v9q0 3 3 3h13m-5-5 5 5-5 5"/></svg>Speaker B finds the ferry quieter than the metro.</figcaption>
+        </figure>
+      </section>
+    </main>
+    <footer>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>Shanghai, China</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+  <script>
+    const copy = document.querySelector('.copy');
+    if (navigator.clipboard?.writeText) {
+      copy.hidden = false;
+      let clear;
+      copy.addEventListener('click', async () => {
+        const status = copy.querySelector('span');
+        const address = copy.previousElementSibling;
+        try {
+          await navigator.clipboard.writeText(address.textContent.trim());
+          status.textContent = 'Copied';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(address);
+          const selection = getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          status.textContent = 'Email selected';
+        }
+        clearTimeout(clear);
+        clear = setTimeout(() => status.textContent = '', 2200);
+      });
+    }
+  </script>
+</body>
+</html>
